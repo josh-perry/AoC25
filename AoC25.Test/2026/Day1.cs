@@ -69,6 +69,6 @@ public class Day1
         var day = new AoC._2026.Days.Day1();
 
         // Assert
-        Assert.Equal("", day.Part2(input));
+        Assert.Equal("193050", day.Part2(input));
     }
 }
