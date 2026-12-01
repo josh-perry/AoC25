@@ -10,7 +10,17 @@ public class Day1 : IDay
 
     public string Part1(string input)
     {
-        throw new NotImplementedException();
+        var inputs = input.Split(Environment.NewLine).Select(x => int.Parse(x));
+
+        var result = inputs
+            .GroupBy(x => x)
+            .ToDictionary(group => group.Key, group => group.Count())
+            .OrderByDescending(x => x.Value)
+            .Take(3)
+            .Select(x => x.Key)
+            .Aggregate((x, y) => x * y);
+        
+        return result.ToString();
     }
 
     public string Part2(string input)
